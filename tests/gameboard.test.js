@@ -27,7 +27,7 @@ test('test successful placement of ship', () => {
     expect(gameboard.placedShips.length).toBe(1);
 });
 
-test('test placement of ship near left edge', () => {
+test('test placement of ship near right edge', () => {
     const gameboard = new Gameboard();
 
     // place at right
