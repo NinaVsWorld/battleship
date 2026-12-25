@@ -49,16 +49,86 @@ test('test placement of ship near right edge', () => {
             }
         }
     }
-   
+    expect(count).toBe(96);
     expect(gameboard.placedShips.length).toBe(1);
 });
 
 test('test placement of ship near bottom edge', () => {
+    const gameboard = new Gameboard();
 
+    // place at bottom
+    const ship = gameboard.placeShip(4, [8,0], "vertical");
+    expect(ship).toBeTruthy();
+
+    // assert that placement direction is flipped up
+    for (let i = 0; i < ship.length; i++) {
+        expect(gameboard.board[8 - i][0]).toBe(ship);
+    }
+
+    // assert that neighbouring cells remain 0
+    let count = 0;
+    const size = 10;
+    for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+            if (gameboard.board[i][j] === 0) {
+                count++;
+            }
+        }
+    }
+    expect(count).toBe(96);
+    expect(gameboard.placedShips.length).toBe(1);
 });
 
-test('test placement of ship at corners', () => {
+test('test bottom right corner horizontal placement', () => {
+    const gameboard = new Gameboard();
 
+    // place at bottom
+    const ship = gameboard.placeShip(4, [9,9], "horizontal");
+    expect(ship).toBeTruthy();
+
+    // assert that placement direction is flipped up
+    for (let i = 0; i < ship.length; i++) {
+        expect(gameboard.board[9][9 - i]).toBe(ship);
+    }
+
+    // assert that neighbouring cells remain 0
+    let count = 0;
+    const size = 10;
+    for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+            if (gameboard.board[i][j] === 0) {
+                count++;
+            }
+        }
+    }
+    expect(count).toBe(96);
+    expect(gameboard.placedShips.length).toBe(1);
+});
+
+test('test bottom right corner vertical placement', () => {
+    const gameboard = new Gameboard();
+
+    // place at bottom
+    const ship = gameboard.placeShip(4, [9,9], "vertical");
+    expect(ship).toBeTruthy();
+
+    // assert that placement direction is flipped up
+    for (let i = 0; i < ship.length; i++) {
+        expect(gameboard.board[9 - i][9]).toBe(ship);
+    }
+
+    // assert that neighbouring cells remain 0
+    let count = 0;
+    const size = 10;
+    for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+            if (gameboard.board[i][j] === 0) {
+                count++;
+            }
+        }
+    }
+    expect(count).toBe(96);
+    expect(gameboard.placedShips.length).toBe(1);
 })
 
 // placement when ships already exist
