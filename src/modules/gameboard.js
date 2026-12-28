@@ -11,8 +11,10 @@ class Gameboard {
         if (direction !== "vertical" && direction !== "horizontal") return;
 
         // generate all possible paths (2 paths for each direction)
+        const paths = this.#generatePaths(length, [row, col], direction);
 
         // verify all possible paths and return best one
+        const bestPath = this.#verifyPath(paths);
 
         // place the verified path
         // return the ship
@@ -45,7 +47,23 @@ class Gameboard {
         return paths;
     }
 
-    #verifyPath(paths) {
+    #verifyPath(candidatePaths) {
+        for (const path of candidatePaths) {
+            if (this.#isPathValid(path)) return true;
+        }
+        return false;
+    }
 
+    #isPathValid(path) {
+        for (coord of path) {
+            const row = coord.row;
+            const col = coord.col;
+
+            if (row < 0 || row > 9 || col < 0 || col > 0) return false;
+
+            // verify overlaps
+            if (this.board[row][col] !== 0) return false;
+        }
+        return true;
     }
 }
