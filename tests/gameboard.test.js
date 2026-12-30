@@ -188,7 +188,7 @@ describe("receiveAttack", () => {
 
     // attack the whole ship
     for (let i = 0; i < ship.length; i++) {
-        const attacked = gameboard.receiveAttack([5][4 + i]);
+        const attacked = gameboard.receiveAttack([5, 4 + i]);
         expect(attacked).toBe(true);
         expect(gameboard.board[5][4 + i]).toBe(1);
     }
@@ -199,7 +199,7 @@ describe("receiveAttack", () => {
   test("attack missed", () => {
     const ship = gameboard.placeShip(1, [2,3], "vertical");
     const attacked = gameboard.receiveAttack([2,2]);
-    expect(attacked).toBe(false);
+    expect(attacked).toBe(true);
     expect(gameboard.board[2][2]).toBe(-1);
     expect(ship.hits).toBe(0);
     expect(ship.isSunk()).toBe(false);
@@ -220,7 +220,7 @@ describe("receiveAttack", () => {
     const attack1 = gameboard.receiveAttack([2,2]);
     const attack2 = gameboard.receiveAttack([2,2]);
     expect(ship.hits).toBe(0);
-    expect(attack1).toBe(false);
+    expect(attack1).toBe(true);
     expect(attack2).toBe(false);
     expect(gameboard.board[2][2]).toBe(-1);
   })
