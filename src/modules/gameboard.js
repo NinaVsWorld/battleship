@@ -76,18 +76,18 @@ export class Gameboard {
 
   receiveAttack([row, col]) {
     if (row < 0 || row > 9 || col < 0 || col > 9) {
-        return false;
+      return false;
     }
 
     // if the hit is 0, change to -1 (miss)
     if (this.board[row][col] === 0) {
-        this.board[row][col] = -1;
-        return true;
+      this.board[row][col] = -1;
+      return true;
     }
 
     // if the hit is -1 or 1 (already hit)
     if (this.board[row][col] === 1 || this.board[row][col] === -1) {
-        return false;
+      return false;
     }
 
     const ship = this.board[row][col];

@@ -2,7 +2,7 @@ import { Gameboard } from "../src/modules/gameboard.js";
 
 let gameboard;
 beforeEach(() => {
-    gameboard = new Gameboard();
+  gameboard = new Gameboard();
 });
 
 describe("placeShip", () => {
@@ -103,7 +103,8 @@ describe("placeShip", () => {
   });
 
   // placement when ships already exist
-  test("should avoid overlap", () => {    const ship1 = gameboard.placeShip(3, [5, 4], "horizontal");
+  test("should avoid overlap", () => {
+    const ship1 = gameboard.placeShip(3, [5, 4], "horizontal");
     const ship2 = gameboard.placeShip(3, [5, 2], "horizontal");
 
     // assert that ship2 is on the same axis, but flipped and within bounds
@@ -111,7 +112,8 @@ describe("placeShip", () => {
     expect(gameboard.board[5][0]).toBe(ship2);
   });
 
-  test("blocking primary path", () => {    const ship1 = gameboard.placeShip(3, [5, 5], "horizontal");
+  test("blocking primary path", () => {
+    const ship1 = gameboard.placeShip(3, [5, 5], "horizontal");
     const ship2 = gameboard.placeShip(3, [5, 4], "horizontal");
 
     expect(gameboard.board[5][5]).toBe(ship1);
@@ -121,7 +123,8 @@ describe("placeShip", () => {
     }
   });
 
-  test("blocking forward and backwards path on same axis", () => {    gameboard.placeShip(3, [5, 6], "horizontal");
+  test("blocking forward and backwards path on same axis", () => {
+    gameboard.placeShip(3, [5, 6], "horizontal");
     gameboard.placeShip(3, [5, 0], "horizontal");
     const ship3 = gameboard.placeShip(3, [5, 4], "horizontal");
 
@@ -129,7 +132,8 @@ describe("placeShip", () => {
     expect(gameboard.placedShips.length).toBe(2);
   });
 
-  test("test perpendicular overlap", () => {    gameboard.placeShip(3, [3, 5], "vertical");
+  test("test perpendicular overlap", () => {
+    gameboard.placeShip(3, [3, 5], "vertical");
     const ship = gameboard.placeShip(3, [4, 4], "horizontal");
 
     for (let i = 0; i < ship.length; i++) {
@@ -137,17 +141,20 @@ describe("placeShip", () => {
     }
   });
 
-  test("already occupied starting cell", () => {    gameboard.placeShip(1, [5, 4], "horizontal");
+  test("already occupied starting cell", () => {
+    gameboard.placeShip(1, [5, 4], "horizontal");
     const ship = gameboard.placeShip(2, [5, 4], "horizontal");
     expect(ship).toBeFalsy();
   });
 
-  test("blocked by ship and wall", () => {    gameboard.placeShip(1, [2, 1], "horizontal");
+  test("blocked by ship and wall", () => {
+    gameboard.placeShip(1, [2, 1], "horizontal");
     const ship = gameboard.placeShip(3, [0, 1], "vertical");
     expect(ship).toBeFalsy();
   });
 
-  test("invalid inputs", () => {    const ship1 = gameboard.placeShip(2, [-1, 0], "horizontal");
+  test("invalid inputs", () => {
+    const ship1 = gameboard.placeShip(2, [-1, 0], "horizontal");
     const ship2 = gameboard.placeShip(2, [10, 0], "vertical");
     const ship3 = gameboard.placeShip(4, [6, 1], "diagonal");
 
@@ -162,10 +169,10 @@ describe("placeShip", () => {
 
 describe("receiveAttack", () => {
   test("invalid coordinate", () => {
-    const ship = gameboard.placeShip(1, [2,3], "vertical");
-    const attack1 = gameboard.receiveAttack([-1,0]);
-    const attack2 = gameboard.receiveAttack([10,0]);
-    const attack3 = gameboard.receiveAttack([4,10]);
+    const ship = gameboard.placeShip(1, [2, 3], "vertical");
+    const attack1 = gameboard.receiveAttack([-1, 0]);
+    const attack2 = gameboard.receiveAttack([10, 0]);
+    const attack3 = gameboard.receiveAttack([4, 10]);
 
     expect(attack1).toBe(false);
     expect(attack2).toBe(false);
@@ -173,7 +180,7 @@ describe("receiveAttack", () => {
     expect(gameboard.board[2][3]).toBe(ship);
   });
 
-  test("attack hit a ship", () => {    
+  test("attack hit a ship", () => {
     const ship = gameboard.placeShip(2, [5, 4], "horizontal");
     const attacked = gameboard.receiveAttack([5, 4]);
     expect(attacked).toBe(true);
@@ -188,17 +195,17 @@ describe("receiveAttack", () => {
 
     // attack the whole ship
     for (let i = 0; i < ship.length; i++) {
-        const attacked = gameboard.receiveAttack([5, 4 + i]);
-        expect(attacked).toBe(true);
-        expect(gameboard.board[5][4 + i]).toBe(1);
+      const attacked = gameboard.receiveAttack([5, 4 + i]);
+      expect(attacked).toBe(true);
+      expect(gameboard.board[5][4 + i]).toBe(1);
     }
 
     expect(ship.isSunk()).toBe(true);
   });
 
   test("attack missed", () => {
-    const ship = gameboard.placeShip(1, [2,3], "vertical");
-    const attacked = gameboard.receiveAttack([2,2]);
+    const ship = gameboard.placeShip(1, [2, 3], "vertical");
+    const attacked = gameboard.receiveAttack([2, 2]);
     expect(attacked).toBe(true);
     expect(gameboard.board[2][2]).toBe(-1);
     expect(ship.hits).toBe(0);
@@ -207,21 +214,38 @@ describe("receiveAttack", () => {
   });
 
   test("reattacking an already hit ship", () => {
-    const ship = gameboard.placeShip(1, [2,3], "vertical");
-    const attack1 = gameboard.receiveAttack([2,3]);
-    const attack2 = gameboard.receiveAttack([2,3]);
+    const ship = gameboard.placeShip(1, [2, 3], "vertical");
+    const attack1 = gameboard.receiveAttack([2, 3]);
+    const attack2 = gameboard.receiveAttack([2, 3]);
     expect(attack1).toBe(true);
     expect(attack2).toBe(false);
     expect(ship.hits).toBe(1);
   });
 
   test("reattacking an already missed square", () => {
-    const ship = gameboard.placeShip(1, [2,3], "vertical");
-    const attack1 = gameboard.receiveAttack([2,2]);
-    const attack2 = gameboard.receiveAttack([2,2]);
+    const ship = gameboard.placeShip(1, [2, 3], "vertical");
+    const attack1 = gameboard.receiveAttack([2, 2]);
+    const attack2 = gameboard.receiveAttack([2, 2]);
     expect(ship.hits).toBe(0);
     expect(attack1).toBe(true);
     expect(attack2).toBe(false);
     expect(gameboard.board[2][2]).toBe(-1);
-  })
+  });
+});
+
+describe("allSunk", () => {
+    test("all ships aren't sunk", () => {
+        gameboard.placeShip(1, [0,0], "horizontal");
+        gameboard.placeShip(1, [5,5], "vertical");
+        gameboard.receiveAttack([0,0]);
+        expect(gameboard.allSunk()).toBe(false);
+    });
+
+    test("all ships are sunk", () => {
+        gameboard.placeShip(1, [0,0], "horizontal");
+        gameboard.placeShip(1, [5,5], "vertical");
+        gameboard.receiveAttack([0,0]);
+        gameboard.receiveAttack([5,5]);
+        expect(gameboard.allSunk()).toBe(true);
+    });
 });
