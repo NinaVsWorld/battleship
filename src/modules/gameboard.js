@@ -95,4 +95,11 @@ export class Gameboard {
     this.board[row][col] = 1;
     return true;
   }
+
+  allSunk() {
+    for (const ship of this.placedShips) {
+        if (!ship.isSunk()) return false;
+    }
+    return true;
+  }
 }
